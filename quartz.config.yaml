@@ -47,11 +47,7 @@ configuration:
     enableRSS: true
 plugins:
   - source: "@quartz-community/created-modified-date"
-<<<<<<< HEAD
-    enabled:false
-=======
     enabled: false
->>>>>>> parent of 3f75870 (pembaruan hover)
     options:
       defaultDateType: modified
       priority:
