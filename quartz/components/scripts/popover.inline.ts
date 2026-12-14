@@ -150,7 +150,7 @@ window.addEventListener("pageshow", (event) => {
   document.querySelectorAll(".popover").forEach((popover) => popover.remove())
 })
 
-// Hover Preview untuk Callout Lipat (> [!info]-) + Klik Zoom Gambar
+// Fitur Hover Preview untuk Callout Lipat (> [!info]-)
 document.addEventListener("nav", () => {
   let calloutPreview = document.getElementById("callout-hover-preview")
   if (!calloutPreview) {
@@ -181,6 +181,7 @@ document.addEventListener("nav", () => {
     if (!titleEl || !contentEl) return
 
     titleEl.addEventListener("mouseenter", () => {
+      // Hanya munculkan preview jika callout sedang terlipat (collapsed)
       if (!callout.classList.contains("is-collapsed")) return
       calloutPreview!.innerHTML = contentEl.innerHTML
       const rect = titleEl.getBoundingClientRect()
