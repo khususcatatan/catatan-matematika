@@ -14,7 +14,7 @@ J4Di d1 s1n1 etmin ingin memberi tempe 🫵🫵🫵 bahwa etmin membikin notes �
 
 </p>
 
-Eh s4m4 kalo ada typo atau salah konsep atau salah lainnya, kasih tau aja nyak 🙌
+Eh s4m4 kalo ada typo atau salah konsep atau salah lainnya, kasih tau aja nyak 🙌 nanti bahasanya semi baku ya soalnya saia dibantu yang mulia AI. Gak kuat bokkk kalo sendirian. Yang penting paham hoho 
 
 Btw etmin juga suka sejarah jadi mungkin nanti diselipin sejarah singkat ilmuwan or rumus or apalah itu 😍😍🌹tapi nanti kalo ada salah sejarah pwlis kasih tauu soalnya AI juga Artificial Intelligence. Kalo maw verval kebenaran or detailnya tolong inpokan
 
