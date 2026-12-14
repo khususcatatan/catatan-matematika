@@ -150,50 +150,53 @@ window.addEventListener("pageshow", (event) => {
   document.querySelectorAll(".popover").forEach((popover) => popover.remove())
 })
 
-// Fitur Klik Gambar untuk Zoom Layar Penuh (Lightbox)
+// Hover Preview untuk Callout Lipat (> [!info]-) + Klik Zoom Gambar
 document.addEventListener("nav", () => {
-  let overlay = document.getElementById("img-zoom-overlay")
-  if (!overlay) {
-    overlay = document.createElement("div")
-    overlay.id = "img-zoom-overlay"
-    overlay.style.cssText = `
-      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88);
-      z-index: 9999; justify-content: center; align-items: center;
-      overflow: auto; padding: 16px; cursor: zoom-out;
+  let calloutPreview = document.getElementById("callout-hover-preview")
+  if (!calloutPreview) {
+    calloutPreview = document.createElement("div")
+    calloutPreview.id = "callout-hover-preview"
+    calloutPreview.style.cssText = `
+      display: none; position: fixed; z-index: 9998;
+      width: 460px; max-width: 90vw; max-height: 70vh;
+      overflow-y: auto; padding: 14px 18px; border-radius: 12px;
+      background: var(--light); color: var(--dark);
+      border: 1px solid var(--lightgray);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      font-size: 0.95rem; line-height: 1.6;
     `
-    const zoomedImg = document.createElement("img")
-    zoomedImg.id = "img-zoom-target"
-    zoomedImg.style.cssText = `
-      max-width: 95vw; max-height: 90vh; border-radius: 8px;
-      transition: transform 0.2s ease; transform: scale(1); cursor: zoom-in;
-    `
-
-    let zoomed = false
-    zoomedImg.addEventListener("click", (e) => {
-      e.stopPropagation()
-      zoomed = !zoomed
-      zoomedImg.style.transform = zoomed ? "scale(1.8)" : "scale(1)"
-      zoomedImg.style.cursor = zoomed ? "zoom-out" : "zoom-in"
+    calloutPreview.addEventListener("mouseenter", () => {
+      calloutPreview!.dataset.hovering = "true"
     })
-
-    overlay.addEventListener("click", () => {
-      zoomed = false
-      zoomedImg.style.transform = "scale(1)"
-      overlay.style.display = "none"
+    calloutPreview.addEventListener("mouseleave", () => {
+      calloutPreview!.dataset.hovering = "false"
+      calloutPreview!.style.display = "none"
     })
-
-    overlay.appendChild(zoomedImg)
-    document.body.appendChild(overlay)
+    document.body.appendChild(calloutPreview)
   }
 
-  document.querySelectorAll("article img, .callout img, .popover img").forEach((img) => {
-    const el = img as HTMLImageElement
-    el.style.cursor = "zoom-in"
-    el.onclick = (e) => {
-      e.stopPropagation()
-      const target = document.getElementById("img-zoom-target") as HTMLImageElement
-      target.src = el.src
-      overlay!.style.display = "flex"
-    }
+  document.querySelectorAll(".callout.is-collapsible").forEach((callout) => {
+    const titleEl = callout.querySelector(".callout-title") as HTMLElement
+    const contentEl = callout.querySelector(".callout-content") as HTMLElement
+    if (!titleEl || !contentEl) return
+
+    titleEl.addEventListener("mouseenter", () => {
+      if (!callout.classList.contains("is-collapsed")) return
+      calloutPreview!.innerHTML = contentEl.innerHTML
+      const rect = titleEl.getBoundingClientRect()
+      const top = Math.min(rect.bottom + 8, window.innerHeight - 320)
+      const left = Math.max(16, Math.min(rect.left, window.innerWidth - 480))
+      calloutPreview!.style.top = `${Math.max(16, top)}px`
+      calloutPreview!.style.left = `${left}px`
+      calloutPreview!.style.display = "block"
+    })
+
+    titleEl.addEventListener("mouseleave", () => {
+      setTimeout(() => {
+        if (calloutPreview!.dataset.hovering !== "true") {
+          calloutPreview!.style.display = "none"
+        }
+      }, 200)
+    })
   })
 })
