@@ -1,6 +1,8 @@
 1-14LL0000000VVVV (dibaca: halloooooooww) semuanyeahhhh~~ met datangsss 🌹🌹🌹🌹
 
-![[Pasted image 20261213193913.png|250]]
+<p align="center">
+  <img src="attachments/Pasted image 20261213193913.png" width="250" style="width: 250px; max-width: 100%;">
+</p>![[Pasted image 20261213193913.png|250]]
 
 J4Di d1 s1n1 etmin ingin memberi tempe 🫵🫵🫵 bahwa etmin membikin notes 📝 ini sUp4ya gampang dibaca 👓👓 soalnya Q pyun malazz 🥱😔☝️ kalo harus buka catatan 400 lembar++. Sem0g4 bermanfaat nyak. Feel free to ask rAwwwRrrrrrrrr 🤾
 
