@@ -30,9 +30,9 @@ Terakhir, lumba-lumba berlomba, selamat menikmati~~
 
 <img src="attachments/Pasted image 20261213194409.png" width="250" style="width: 250px; max-width: 100%;">
 
-</p>
-
+<p align="center">
 ##Qpdmubwang
+</p>
 
 <p align="center">
 
@@ -43,7 +43,6 @@ Terakhir, lumba-lumba berlomba, selamat menikmati~~
 <p align="center">
 
 <img src="attachments/Pasted image 20261213230844.png" width="250" style="width: 250px; max-width: 100%;">
-
-</p>
-
+<p align="center">
 👋👋👋
+</p>
