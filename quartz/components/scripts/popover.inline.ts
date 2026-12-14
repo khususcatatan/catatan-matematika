@@ -149,4 +149,3 @@ window.addEventListener("pageshow", (event) => {
   activeAnchor = null
   document.querySelectorAll(".popover").forEach((popover) => popover.remove())
 })
-
