@@ -1,0 +1,1 @@
+← Kembali ke [[A12 Daftar Myenu Akyu]]
