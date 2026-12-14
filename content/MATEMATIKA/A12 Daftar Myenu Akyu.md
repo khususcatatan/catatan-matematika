@@ -12,8 +12,9 @@
 
 > [!tip]- 🟢 02. Trigonometri
 > * [[06 - Perbandingan dan Sudut Istimewa]]
-> * [[07 - Identitas dan Pembuktian Rumus Trigonometri]] *(Tempat pembuktian sin, cos, tan)*
+> * [[07 - Identitas dan Pembuktian Rumus Trigonometri]]
 > * [[08 - Persamaan dan Fungsi Trigonometri]]
+> * [[Catatan random]]
 
 > [!example]- 🟣 03. Geometri & Vektor
 > * [[09 - Geometri Bidang dan Ruang (Dimensi Tiga)]]

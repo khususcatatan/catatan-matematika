@@ -27,3 +27,30 @@ blockquote .katex-display,
   overflow-y: hidden;
   padding-bottom: 0.25rem;
 }
+
+/* Perbesar Popover Preview & hilangkan efek pengecilan (scale) */
+.popover {
+  width: 480px !important;
+  max-width: 90vw !important;
+  max-height: 75vh !important;
+  overflow-y: auto !important;
+  transform: none !important;
+  font-size: 1rem !important;
+  line-height: 1.6 !important;
+  padding: 1rem 1.25rem !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35) !important;
+  z-index: 999 !important;
+}
+
+.popover .popover-inner {
+  transform: none !important;
+  zoom: 1 !important;
+  width: 100% !important;
+  max-height: none !important;
+}
+
+.popover img {
+  max-width: 100% !important;
+  height: auto !important;
+  cursor: zoom-in;
+}

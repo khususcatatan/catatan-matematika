@@ -149,3 +149,51 @@ window.addEventListener("pageshow", (event) => {
   activeAnchor = null
   document.querySelectorAll(".popover").forEach((popover) => popover.remove())
 })
+
+// Fitur Klik Gambar untuk Zoom Layar Penuh (Lightbox)
+document.addEventListener("nav", () => {
+  let overlay = document.getElementById("img-zoom-overlay")
+  if (!overlay) {
+    overlay = document.createElement("div")
+    overlay.id = "img-zoom-overlay"
+    overlay.style.cssText = `
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88);
+      z-index: 9999; justify-content: center; align-items: center;
+      overflow: auto; padding: 16px; cursor: zoom-out;
+    `
+    const zoomedImg = document.createElement("img")
+    zoomedImg.id = "img-zoom-target"
+    zoomedImg.style.cssText = `
+      max-width: 95vw; max-height: 90vh; border-radius: 8px;
+      transition: transform 0.2s ease; transform: scale(1); cursor: zoom-in;
+    `
+
+    let zoomed = false
+    zoomedImg.addEventListener("click", (e) => {
+      e.stopPropagation()
+      zoomed = !zoomed
+      zoomedImg.style.transform = zoomed ? "scale(1.8)" : "scale(1)"
+      zoomedImg.style.cursor = zoomed ? "zoom-out" : "zoom-in"
+    })
+
+    overlay.addEventListener("click", () => {
+      zoomed = false
+      zoomedImg.style.transform = "scale(1)"
+      overlay.style.display = "none"
+    })
+
+    overlay.appendChild(zoomedImg)
+    document.body.appendChild(overlay)
+  }
+
+  document.querySelectorAll("article img, .callout img, .popover img").forEach((img) => {
+    const el = img as HTMLImageElement
+    el.style.cursor = "zoom-in"
+    el.onclick = (e) => {
+      e.stopPropagation()
+      const target = document.getElementById("img-zoom-target") as HTMLImageElement
+      target.src = el.src
+      overlay!.style.display = "flex"
+    }
+  })
+})
